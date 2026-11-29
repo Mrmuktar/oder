@@ -1,0 +1,1 @@
+{"name":"babyworld-whatsapp-order-manager","version":"1.0.0","type":"module","scripts":{"start":"node src/index.js"},"dependencies":{"@whiskeysockets/baileys":"^6.7.18","pino":"^9.6.0"}}
