@@ -1,19 +1,33 @@
-# Baby World BD — Personal WhatsApp Order Book (Device Link)
+# Baby World BD — Private Telegram Order Bot
 
-Personal chat-based order notebook. No Meta Cloud API. Uses Baileys (unofficial WhatsApp Web connection); use at your own risk and WhatsApp may restrict accounts.
+Private, single-admin order-management bot with inline menu buttons and JSON persistence.
 
-## Deploy to Render
-1. Upload these files to a GitHub repository.
-2. Render -> New -> Web Service -> connect repo.
-3. Runtime Node; Build command `npm install`; Start command `npm start`.
-4. Add Environment variables: `ADMIN_NUMBER` (admin phone digits incl country code, e.g. 8801XXXXXXXXX), `DATA_DIR=/var/data`.
-5. Add a persistent disk mounted at `/var/data` (so auth and orders persist).
-6. Deploy. Render logs show QR. WhatsApp on bot phone -> Linked devices -> Link a device -> scan QR.
-7. Admin (the number set in ADMIN_NUMBER) sends a message to the bot's WhatsApp number, and use menu. Do not chat from the bot phone itself; send from the admin phone.
+## Features
+- Add orders (customer name, phone, address, product, qty, price, delivery fee, note)
+- View all and pending orders
+- Confirm, cancel, return order status
+- Search by ID/name/phone
+- Edit common fields
+- COD report and order report
+- Steadfast booking API integration (requires merchant API key/secret)
+- Backup JSON download
+- Activity log
+- Admin-only access
 
-## Menu
-1 New order: name, phone, address, product, quantity, product total, delivery charge, status.
-2 Recent orders; 3 pending; 4-7 update status; 8 search customer phone; 9 search order by ID/phone; 10 summary.
-Status update format is prompted, e.g. `1001 6` (Return). Status codes: 3 Pending, 4 Confirmed, 5 Delivered, 6 Return, 7 Cancelled.
+## Deploy on Render (mobile-friendly)
+1. Create a Telegram bot using **@BotFather** and copy the token.
+2. Get your numeric Telegram ID using a Telegram ID helper bot.
+3. Upload this folder/repository to GitHub.
+4. Render → New → Web Service → connect repository.
+5. Runtime: Node. Build command: `npm install`. Start command: `npm start`.
+6. Add Environment Variables:
+   - `BOT_TOKEN` — BotFather token
+   - `ADMIN_ID` — your numeric Telegram ID
+   - optional: `STEADFAST_API_KEY`, `STEADFAST_SECRET_KEY`, `STEADFAST_API_URL`
+7. Deploy, open your bot, and send `/start`. The bot saves files in its local `data` folder. On Render without a persistent disk, data may be lost after a restart or redeploy; download backups regularly.
 
-This is a basic build, not audited production software. JSON storage; use backups and avoid sensitive data. Render free services may not support persistent disks/always-on reliably.
+## Steadfast note
+The integration sends invoice, recipient name/phone/address, COD amount, and note to the configured endpoint. Verify the API endpoint and payload format against your current Steadfast merchant API documentation before using live bookings.
+
+## Data
+JSON files are stored in the local `data` folder (no `DATA_DIR` environment variable is required). Keep a regular backup. Do not expose the bot token or API credentials.
